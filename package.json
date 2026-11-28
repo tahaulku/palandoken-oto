@@ -1,0 +1,14 @@
+{
+  "name": "palandoken-oto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Palandöken Oto - orijinal çıkma yedek parça web sitesi (statik site, derleme adımı yok)",
+  "scripts": {
+    "start": "npx --yes serve@14.2.4 public -l 3000",
+    "build": "echo \"Derleme gerekmez: site public/ klasöründe hazır.\"",
+    "deploy": "npx --yes wrangler@3.99.0 pages deploy public --project-name palandoken-oto"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
