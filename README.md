@@ -15,7 +15,7 @@ palandoken-oto/
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── package.json         ← sadece kolaylık komutları (bağımlılık yok)
-├── wrangler.toml        ← Cloudflare Pages ayarı (çıkış klasörü: public)
+├── wrangler.toml        ← Cloudflare Workers ayarı (statik dosyalar: public)
 └── README.md
 ```
 
@@ -43,7 +43,7 @@ npm start          # http://localhost:3000 adresinde önizleme
 npm run deploy     # Cloudflare'e yükler (ilk seferde tarayıcıdan giriş ister)
 ```
 
-GitHub'a koyup Cloudflare Pages'e bağlarsanız: Framework preset **None**, Build command **boş**, Build output directory **public**.
+GitHub'a koyup Cloudflare Workers'a bağlarsanız: Build command **npm run build**, Deploy command **npx wrangler deploy** (wrangler.toml public/ klasörünü yayınlar). Pages'e bağlarsanız: Framework preset **None**, Build command **boş**, Build output directory **public**.
 
 ## Yayına çıkmadan önce
 

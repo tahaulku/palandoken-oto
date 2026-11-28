@@ -6,7 +6,7 @@
   "scripts": {
     "start": "npx --yes serve@14.2.4 public -l 3000",
     "build": "echo \"Derleme gerekmez: site public/ klasöründe hazır.\"",
-    "deploy": "npx --yes wrangler@3.99.0 pages deploy public --project-name palandoken-oto"
+    "deploy": "npx --yes wrangler deploy"
   },
   "engines": {
     "node": ">=18"
