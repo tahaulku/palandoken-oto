@@ -15,6 +15,7 @@ document.querySelectorAll('.tabs').forEach(t=>{const tgt=document.getElementById
  apply(t.querySelector('[aria-selected=true]').dataset.v);});
 // arama
 const NAMES={far:'Ön far',kapi:'Kapı',kaput:'Kaput',bagaj:'Bagaj kapağı',camurluk:'Çamurluk',stop:'Stop lambası',ayna:'Yan ayna',beyin:'Far beyni',tampon:'Ön tampon',arkatampon:'Arka tampon'};
+const PURL={"far": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-elektrik/far?storeId=919950", "kapi": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-kaporta-karoser/kapi?storeId=919950", "kaput": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-kaporta-karoser?storeId=919950&query_text=kaput", "bagaj": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-kaporta-karoser/bagaj?storeId=919950", "camurluk": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-kaporta-karoser?storeId=919950&query_text=%C3%A7amurluk", "stop": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-elektrik/stop?storeId=919950", "ayna": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-kaporta-karoser/dis-ayna-komple?storeId=919950", "beyin": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-elektrik/beyin?storeId=919950", "tampon": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-kaporta-karoser/tampon-on?storeId=919950", "arkatampon": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-kaporta-karoser?storeId=919950&query_text=arka%20tampon"};
 const CNT={far:182,kapi:183,kaput:85,bagaj:38,camurluk:116,stop:47,ayna:7,beyin:25,tampon:43,arkatampon:10};
 const norm=t=>t.toLocaleLowerCase('tr').replace(/[.,;:!?()]/g,' ').replace(/\s+/g,' ').trim();
 const KEYS=[['arkatampon',['arka tampon']],['tampon',['ön tampon','tampon']],['beyin',['far beyni','beyin','balast','xenon beyni']],['stop',['stop','arka far','arka stop']],['far',['far','xenon','led far','sis farı']],['kapi',['kapı','kapi']],['kaput',['kaput','motor kaputu']],['bagaj',['bagaj']],['camurluk',['çamurluk','camurluk']],['ayna',['ayna','dikiz']]];
@@ -24,7 +25,7 @@ const row=(h,l,t,s,g)=>`<a class="ps-it" href="${h}" target="_blank" rel="noopen
 const res=document.getElementById('psRes'),inp=document.getElementById('psq');
 const ocImg=(document.querySelector('a.cl[href="'+OC+'"] img')||{}).src;
 function run(q){q=q.trim();if(!q){res.hidden=true;return}
- const k=match(q),sh=SHOP+'?query_text='+encodeURIComponent(q);let h='';
+ const k=match(q),sh=k&&PURL[k]?PURL[k]:'https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca?storeId=919950&query_text='+encodeURIComponent(q);let h='';
  h+=k?row(sh,`<img alt="" src="${IMG[k]}">`,esc(NAMES[k])+` <span style="opacity:.7;font-weight:500">(toplam ${CNT[k]} ilan)</span>`,'sahibinden mağazamızda “'+esc(q)+'”','İlanlar')
      :row(sh,'<span class="ic2" style="background:#ffe800;color:#1a1a1a;font:900 18px Arial">s</span>','sahibinden mağazamızda ara','“'+esc(q)+'” için ilanlarımız','İlanlar');
  h+=row(OC,ocImg?`<img alt="" src="${ocImg}">`:'<span class="ic2" style="background:#e00;color:#fff">o</span>','otocikma mağazamız','993 ilan. Mağazada “'+esc(q)+'” diye aratabilirsin','Mağaza');
