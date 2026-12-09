@@ -1,37 +1,137 @@
 (function(){
-const SHOP='https://palandokenotocikma.sahibinden.com/',OC='https://antalyaoto.otocikma.com',IMG={"far": "/img/parca-far.webp", "kapi": "/img/parca-kapi.webp", "kaput": "/img/parca-kaput.webp", "bagaj": "/img/parca-bagaj.webp", "camurluk": "/img/parca-camurluk.webp", "stop": "/img/parca-stop.webp", "ayna": "/img/parca-ayna.webp", "beyin": "/img/parca-beyin.webp", "tampon": "/img/parca-tampon.webp", "arkatampon": "/img/parca-arkatampon.webp"};
+'use strict';
+const d=document,root=d.documentElement;root.classList.add('js');
+const $=(s,c=d)=>c.querySelector(s),$$=(s,c=d)=>[...c.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VT=!RM&&!!d.startViewTransition;
+const SHOP='https://palandokenotocikma.sahibinden.com/',OC='https://antalyaoto.otocikma.com';
+const P=window.PARTS||{};
 const wa=t=>'https://wa.me/905322058480?text='+encodeURIComponent(t);
-document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
-document.getElementById('fab').href=wa('Merhaba Palandöken Oto, ');
-const bg=document.getElementById('burger'),nl=document.getElementById('navLinks');
-bg.addEventListener('click',()=>{const o=nl.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
-nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nl.classList.remove('open');bg.setAttribute('aria-expanded',false)}));
-// tabs
-document.querySelectorAll('.tabs').forEach(t=>{const tgt=document.getElementById(t.dataset.for);
- const apply=v=>{t.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
-  if(t.dataset.for==='bgrid')tgt.querySelectorAll('.bg-set').forEach(s=>s.hidden=s.dataset.v!==v);
-  };
- t.addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.v)});
- apply(t.querySelector('[aria-selected=true]').dataset.v);});
-// arama
-const NAMES={far:'Ön far',kapi:'Kapı',kaput:'Kaput',bagaj:'Bagaj kapağı',camurluk:'Çamurluk',stop:'Stop lambası',ayna:'Yan ayna',beyin:'Far beyni',tampon:'Ön tampon',arkatampon:'Arka tampon'};
-const PURL={"far": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-elektrik/far?storeId=919950", "kapi": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-kaporta-karoser/kapi?storeId=919950", "kaput": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-kaporta-karoser?storeId=919950&query_text=kaput", "bagaj": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-kaporta-karoser/bagaj?storeId=919950", "camurluk": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-kaporta-karoser?storeId=919950&query_text=%C3%A7amurluk", "stop": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-elektrik/stop?storeId=919950", "ayna": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-kaporta-karoser/dis-ayna-komple?storeId=919950", "beyin": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-elektrik/beyin?storeId=919950", "tampon": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-kaporta-karoser/tampon-on?storeId=919950", "arkatampon": "https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca-otomobil-arazi-araci-kaporta-karoser?storeId=919950&query_text=arka%20tampon"};
-const CNT={far:182,kapi:183,kaput:85,bagaj:38,camurluk:116,stop:47,ayna:7,beyin:25,tampon:43,arkatampon:10};
-const norm=t=>t.toLocaleLowerCase('tr').replace(/[.,;:!?()]/g,' ').replace(/\s+/g,' ').trim();
+$$('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
+$('#fab').href=wa('Merhaba Palandöken Oto, ');
+
+/* üst bar gölgesi + menü */
+const top=$('#top-bar');
+const onScroll=()=>top.classList.toggle('scrolled',scrollY>8);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const mb=$('#menuBtn'),nav=$('#dnav');
+const closeNav=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded',false)};
+mb.addEventListener('click',e=>{e.stopPropagation();const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+$$('a',nav).forEach(a=>a.addEventListener('click',closeNav));
+d.addEventListener('click',e=>{if(!e.target.closest('#dnav'))closeNav()});
+
+/* kaydırınca belirme (sırayla) */
+if('IntersectionObserver' in window&&!RM){
+  const io=new IntersectionObserver(es=>{
+    const vis=es.filter(e=>e.isIntersecting);
+    vis.forEach((e,i)=>{e.target.style.transitionDelay=Math.min(i*60,360)+'ms';e.target.classList.add('in');io.unobserve(e.target)});
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  $$('[data-rv]').forEach(el=>io.observe(el));
+}else $$('[data-rv]').forEach(el=>el.classList.add('in'));
+
+/* aktif bölüm: alt çubuk + masaüstü menü */
+const secs=['top','parcalar','markalar','hizmetler','nasil','sss','iletisim'].map(id=>d.getElementById(id)).filter(Boolean);
+const tabMap={top:'top',parcalar:'parcalar',markalar:'parcalar',hizmetler:'hizmetler',nasil:'hizmetler',sss:'iletisim',iletisim:'iletisim'};
+let cur='';
+function spy(){
+  const y=innerHeight*.35;let id='top';
+  for(const s of secs){if(s.getBoundingClientRect().top<=y)id=s.id}
+  if(id===cur)return;cur=id;
+  $$('.tabbar a[data-sec]').forEach(a=>a.classList.toggle('on',a.dataset.sec===tabMap[id]));
+  $$('#dnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+}
+addEventListener('scroll',spy,{passive:true});spy();
+
+/* çip filtresi: View Transition ile kartlar yer değiştirir */
+const rail=$('#rail'),cards=$$('.pc',rail);
+function filter(f){
+  cards.forEach(c=>c.hidden=!(f==='all'||c.dataset.g===f||c.classList.contains('pc-ask')));
+  rail.scrollTo({left:0});bar();
+}
+$$('.chips button').forEach(b=>b.addEventListener('click',()=>{
+  if(b.getAttribute('aria-selected')==='true')return;
+  $$('.chips button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  if(VT){
+    cards.forEach((c,i)=>c.style.viewTransitionName='pc'+i);
+    const t=d.startViewTransition(()=>filter(b.dataset.f));
+    t.finished.finally(()=>cards.forEach(c=>c.style.viewTransitionName=''));
+  }else filter(b.dataset.f);
+}));
+/* ray ilerleme çubuğu + oklar */
+const rb=$('#railBar');
+function bar(){const m=rail.scrollWidth-rail.clientWidth;const w=Math.max(rail.clientWidth/rail.scrollWidth,.12);rb.style.width=(w*100)+'%';rb.style.transform=`translateX(${m>0?(rail.scrollLeft/m)*((1-w)/w)*100:0}%)`}
+rail.addEventListener('scroll',bar,{passive:true});addEventListener('resize',bar);bar();
+$$('[data-rail]').forEach(b=>b.addEventListener('click',()=>rail.scrollBy({left:+b.dataset.rail*rail.clientWidth*.9,behavior:'smooth'})));
+
+/* parça detayı (uygulama sayfası gibi) */
+const dt=$('#detail'),trk=$('#dtTrack'),dots=$('#dtDots');
+let openK=null,brand='',lastFocus=null;
+function waMsg(){const p=P[openK];return wa(`Merhaba Palandöken Oto, ${p.n.toLocaleLowerCase('tr')} arıyorum.${brand?' Aracım: '+brand+' ':' Aracım: '}`)}
+function fill(k){
+  const p=P[k];openK=k;brand='';
+  $('#dtName').textContent=p.n;$('#dtCrumb').textContent=p.g;
+  $('#dtDesc').textContent=p.d;
+  $('#dtMeta').textContent=`sahibinden'de ${p.c} ilan · ${p.b} ve diğerleri`;
+  trk.innerHTML=p.im.map((s,i)=>`<figure><img src="${s}" alt="${p.n}${i?' '+(i+1):''}"${i?' loading="lazy"':''}></figure>`).join('');
+  dots.innerHTML=p.im.length>1?p.im.map((_,i)=>`<button type="button" aria-label="${i+1}. görsel"${i?'':' class="on"'}></button>`).join(''):'';
+  trk.scrollLeft=0;
+  $$('#dtBrands button').forEach(b=>b.setAttribute('aria-checked','false'));
+  $('#dtWa').href=waMsg();$('#dtUrl').href=p.u;
+  dt.scrollTop=0;
+}
+trk.addEventListener('scroll',()=>{const i=Math.round(trk.scrollLeft/trk.clientWidth);$$('button',dots).forEach((b,j)=>b.classList.toggle('on',i===j))},{passive:true});
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)trk.scrollTo({left:$$('button',dots).indexOf(b)*trk.clientWidth,behavior:'smooth'})});
+$('#dtBrands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const on=b.getAttribute('aria-checked')!=='true';
+  $$('#dtBrands button').forEach(x=>x.setAttribute('aria-checked',x===b&&on));
+  brand=on&&b.textContent!=='Diğer'?b.textContent:'';$('#dtWa').href=waMsg()});
+
+function srcImg(k){return $(`.pc[data-k="${k}"] .pc-img img`)}
+function show(k,push){
+  if(!P[k])return;
+  lastFocus=d.activeElement;
+  const s=srcImg(k);
+  const go=()=>{fill(k);dt.hidden=false;d.body.classList.add('lock');const di=$('img',trk);if(di&&VT)di.style.viewTransitionName='pimg';if(s)s.style.viewTransitionName=''};
+  if(push)history.pushState({k},'','#parca-'+k);
+  if(VT){if(s)s.style.viewTransitionName='pimg';root.classList.add('vt-fwd');
+    const t=d.startViewTransition(go);
+    t.finished.finally(()=>{root.classList.remove('vt-fwd');const di=$('img',trk);if(di)di.style.viewTransitionName='';$('#dtBack').focus({preventScroll:true})});
+  }else{go();if(!RM){dt.classList.remove('anim-out');dt.classList.add('anim-in')}$('#dtBack').focus({preventScroll:true})}
+}
+function hide(){
+  if(dt.hidden)return;
+  const k=openK,s=srcImg(k),di=$('img',trk);
+  const go=()=>{dt.hidden=true;d.body.classList.remove('lock');if(di)di.style.viewTransitionName='';if(s&&VT)s.style.viewTransitionName='pimg'};
+  if(VT){if(di&&trk.scrollLeft<10)di.style.viewTransitionName='pimg';
+    if(s)s.closest('.pc').scrollIntoView({block:'nearest',inline:'nearest'});
+    const t=d.startViewTransition(go);t.finished.finally(()=>{if(s)s.style.viewTransitionName='';lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})});
+  }else if(!RM){dt.classList.remove('anim-in');dt.classList.add('anim-out');setTimeout(()=>{go();dt.classList.remove('anim-out')},330)}
+  else go();
+}
+rail.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)show(b.dataset.open,true)});
+$('#dtBack').addEventListener('click',()=>{if(history.state&&history.state.k)history.back();else{hide();history.replaceState(null,'',location.pathname)}});
+addEventListener('popstate',e=>{const k=(location.hash.match(/^#parca-(\w+)/)||[])[1];if(k&&P[k])show(k,false);else hide()});
+d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dt.hidden)$('#dtBack').click()});
+{const k=(location.hash.match(/^#parca-(\w+)/)||[])[1];if(k&&P[k]){history.replaceState({k},'',location.hash);fill(k);dt.hidden=false;d.body.classList.add('lock')}}
+
+/* arama */
+const IMG={};Object.keys(P).forEach(k=>IMG[k]=P[k].im[0]);
 const KEYS=[['arkatampon',['arka tampon']],['tampon',['ön tampon','tampon']],['beyin',['far beyni','beyin','balast','xenon beyni']],['stop',['stop','arka far','arka stop']],['far',['far','xenon','led far','sis farı']],['kapi',['kapı','kapi']],['kaput',['kaput','motor kaputu']],['bagaj',['bagaj']],['camurluk',['çamurluk','camurluk']],['ayna',['ayna','dikiz']]];
+const norm=t=>t.toLocaleLowerCase('tr').replace(/[.,;:!?()]/g,' ').replace(/\s+/g,' ').trim();
 const match=q=>{const n=norm(q);for(const [k,ws] of KEYS)if(ws.some(w=>n.includes(w)))return k;return null};
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const row=(h,l,t,s,g)=>`<a class="ps-it" href="${h}" target="_blank" rel="noopener">${l}<span><b>${t}</b><small>${s}</small></span><span class="go">${g}</span></a>`;
-const res=document.getElementById('psRes'),inp=document.getElementById('psq');
-const ocImg=(document.querySelector('a.cl[href="'+OC+'"] img')||{}).src;
+const row=(h,l,t,s,g)=>`<a class="ps-it" href="${h}" target="_blank" rel="noopener">${l}<span><b>${t}</b><small>${s}</small></span><span class="go">${g} →</span></a>`;
+const res=$('#psRes'),inp=$('#psq');
+const ocImg=(d.querySelector('a.cl[href="'+OC+'"] img')||{}).src;
 function run(q){q=q.trim();if(!q){res.hidden=true;return}
- const k=match(q),sh=k&&PURL[k]?PURL[k]:'https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca?storeId=919950&query_text='+encodeURIComponent(q);let h='';
- h+=k?row(sh,`<img alt="" src="${IMG[k]}">`,esc(NAMES[k])+` <span style="opacity:.7;font-weight:500">(toplam ${CNT[k]} ilan)</span>`,'sahibinden mağazamızda “'+esc(q)+'”','İlanlar')
+  const k=match(q),sh=k?P[k].u:'https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca?storeId=919950&query_text='+encodeURIComponent(q);let h='';
+  h+=k?row(sh,`<img alt="" src="${IMG[k]}">`,esc(P[k].n)+` <span style="color:#6d6d6d;font-weight:500">(${P[k].c} ilan)</span>`,'sahibinden mağazamızda','İlanlar')
      :row(sh,'<span class="ic2" style="background:#ffe800;color:#1a1a1a;font:900 18px Arial">s</span>','sahibinden mağazamızda ara','“'+esc(q)+'” için ilanlarımız','İlanlar');
- h+=row(OC,ocImg?`<img alt="" src="${ocImg}">`:'<span class="ic2" style="background:#e00;color:#fff">o</span>','otocikma mağazamız','993 ilan. Mağazada “'+esc(q)+'” diye aratabilirsin','Mağaza');
- h+=row(wa('Merhaba Palandöken Oto, '+q+' arıyorum. Var mı, durumu ve fiyatı nedir?'),'<span class="ic2" style="background:#25D366;color:#fff;font:900 15px Arial">W</span>','Bulamadın mı? WhatsApp\'tan sor','İlana koymadığımız çok parça var','Sor');
- res.innerHTML=h;res.hidden=false}
-document.getElementById('psForm').addEventListener('submit',e=>{e.preventDefault();run(inp.value)});
-document.addEventListener('click',e=>{if(!e.target.closest('.hero-copy'))res.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')res.hidden=true});
+  h+=row(OC,ocImg?`<img alt="" src="${ocImg}">`:'<span class="ic2" style="background:#e00;color:#fff">o</span>','otocikma mağazamız','993 ilan. Mağazada “'+esc(q)+'” diye aratabilirsin','Mağaza');
+  h+=row(wa('Merhaba Palandöken Oto, '+q+' arıyorum. Var mı, durumu ve fiyatı nedir?'),'<span class="ic2" style="background:#25D366;color:#fff;font:900 15px Arial">W</span>','Bulamadın mı? WhatsApp\'tan sor','İlana koymadığımız çok parça var','Sor');
+  res.innerHTML=h;res.hidden=false}
+$('#psForm').addEventListener('submit',e=>{e.preventDefault();run(inp.value)});
+d.addEventListener('click',e=>{if(!e.target.closest('.srch-wrap'))res.hidden=true});
+d.addEventListener('keydown',e=>{if(e.key==='Escape')res.hidden=true});
+$('#srchBtn').addEventListener('click',()=>{d.getElementById('parcalar').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>inp.focus({preventScroll:true}),RM?0:550)});
 })();
