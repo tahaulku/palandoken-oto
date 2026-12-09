@@ -29,6 +29,12 @@ if('IntersectionObserver' in window&&!RM){
   $$('[data-rv]').forEach(el=>io.observe(el));
 }else $$('[data-rv]').forEach(el=>el.classList.add('in'));
 
+
+/* giriş: kaydırınca logo yükselir, foto yakınlaşır */
+const hx=$('.hx');
+if(hx&&!RM){let tk=0;const upd=()=>{tk=0;const h=hx.offsetHeight||1;hx.style.setProperty('--p',Math.min(Math.max(scrollY/h,0),1).toFixed(3))};
+  addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(upd)}},{passive:true});upd();}
+
 /* aktif bölüm: alt çubuk + masaüstü menü */
 const secs=['top','kategoriler','parcalar','tamir','markalar','nasil','sss','iletisim'].map(id=>d.getElementById(id)).filter(Boolean);
 const tabMap={top:'top',kategoriler:'parcalar',parcalar:'parcalar',tamir:'tamir',markalar:'tamir',nasil:'tamir',sss:'iletisim',iletisim:'iletisim'};
