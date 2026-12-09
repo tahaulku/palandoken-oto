@@ -82,7 +82,7 @@ function fill(k){
   const p=P[k];openK=k;brand='';
   $('#dtName').textContent=p.n;$('#dtCrumb').textContent=p.g;
   $('#dtDesc').textContent=p.d;
-  $('#dtMeta').textContent=`sahibinden'de ${p.c} ilan · ${p.b} ve diğerleri`;
+  $('#dtMeta').textContent=`${p.b} ve daha birçok marka. Depoda çok sayıda var.`;
   trk.innerHTML=p.im.map((s,i)=>`<figure><img src="${s}" alt="${p.n}${i?' '+(i+1):''}"${i?' loading="lazy"':''}></figure>`).join('');
   dots.innerHTML=p.im.length>1?p.im.map((_,i)=>`<button type="button" aria-label="${i+1}. görsel"${i?'':' class="on"'}></button>`).join(''):'';
   trk.scrollLeft=0;
@@ -136,9 +136,9 @@ const res=$('#psRes'),inp=$('#psq');
 const ocImg=(d.querySelector('a.cl[href="'+OC+'"] img')||{}).src;
 function run(q){q=q.trim();if(!q){res.hidden=true;return}
   const k=match(q),sh=k?P[k].u:'https://www.sahibinden.com/otomotiv-ekipmanlari-yedek-parca?storeId=919950&query_text='+encodeURIComponent(q);let h='';
-  h+=k?row(sh,`<img alt="" src="${IMG[k]}">`,esc(P[k].n)+` <span style="color:#6d6d6d;font-weight:500">(${P[k].c} ilan)</span>`,'sahibinden mağazamızda','İlanlar')
+  h+=k?row(sh,`<img alt="" src="${IMG[k]}">`,esc(P[k].n),'sahibinden mağazamızda','İlanlar')
      :row(sh,'<span class="ic2" style="background:#ffe800;color:#1a1a1a;font:900 18px Arial">s</span>','sahibinden mağazamızda ara','“'+esc(q)+'” için ilanlarımız','İlanlar');
-  h+=row(OC,ocImg?`<img alt="" src="${ocImg}">`:'<span class="ic2" style="background:#e00;color:#fff">o</span>','otocikma mağazamız','993 ilan. Mağazada “'+esc(q)+'” diye aratabilirsin','Mağaza');
+  h+=row(OC,ocImg?`<img alt="" src="${ocImg}">`:'<span class="ic2" style="background:#e00;color:#fff">o</span>','otocikma mağazamız','Mağazada “'+esc(q)+'” diye aratabilirsin','Mağaza');
   h+=row(wa('Merhaba Palandöken Oto, '+q+' arıyorum. Var mı, durumu ve fiyatı nedir?'),'<span class="ic2" style="background:#25D366;color:#fff;font:900 15px Arial">W</span>','Bulamadın mı? WhatsApp\'tan sor','İlana koymadığımız çok parça var','Sor');
   res.innerHTML=h;res.hidden=false}
 $('#psForm').addEventListener('submit',e=>{e.preventDefault();run(inp.value)});
