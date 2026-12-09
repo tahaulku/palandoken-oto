@@ -1,8 +1,8 @@
-/* Palandöken Oto v4 — siyah tema, depo fotoğrafları, altın sarı vurgu (logodaki güneş) */
+/* Palandöken Oto v4 — siyah tema, depo fotoğrafları, Palandöken kırmızısı vurgu */
 @view-transition{navigation:auto}
 :root{
   --bg:#09090a;--s1:#151517;--s2:#1f1f22;--ink:#f4f4f1;--ink2:#c4c4c0;--mut:#8e8e92;--line:#2a2a2e;--card:#151517;--on:#0b0b0c;
-  --y:#f5c518;--y2:#ffd84d;--on-y:#0b0b0c;--dk:#0f0f10;--dk2:#1b1b1d;
+  --y:#e5262d;--y2:#ff4249;--on-y:#fff;--dk:#0f0f10;--dk2:#1b1b1d;
   --ff:"Urbanist",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:22px;--r2:16px;--pad:clamp(14px,3.4vw,32px);--max:1280px;--ease:cubic-bezier(.2,.8,.2,1);--tb:70px;
 }
@@ -380,7 +380,7 @@ html.vt-fwd::view-transition-new(root){animation:vtIn .5s var(--ease) both}
 }
 
 /* vurgu rengi seçenekleri (?renk=...) */
-html[data-renk=kirmizi]{--y:#e5262d;--y2:#ff4249;--on-y:#fff}
+html[data-renk=sari]{--y:#f5c518;--y2:#ffd84d;--on-y:#0b0b0c}
 html[data-renk=turuncu]{--y:#ff7a1a;--y2:#ff9545;--on-y:#0b0b0c}
 html[data-renk=buz]{--y:#5cc8f2;--y2:#86d9f8;--on-y:#06141b}
 html[data-renk=lime]{--y:#c8f031;--y2:#d8ff5a;--on-y:#0b0b0c}
