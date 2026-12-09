@@ -229,7 +229,7 @@ h1 .ln:nth-child(1)>span{animation-delay:.25s}h1 .ln:nth-child(2)>span{animation
 
 /* kargo şeridi */
 .promo{position:relative;margin-top:clamp(56px,8vw,96px);border-radius:var(--r);overflow:hidden;background:var(--dk);color:#fff;min-height:320px;display:flex;align-items:center;isolation:isolate}
-.promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 8s linear}
+.promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 50%;z-index:-2;transition:transform 8s linear}
 .promo.in img{transform:scale(1.08)}
 .promo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.2))}
 .promo-t{padding:28px 24px;max-width:560px}
