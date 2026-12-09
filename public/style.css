@@ -189,7 +189,7 @@ h1 .ln:nth-child(1)>span{animation-delay:.25s}h1 .ln:nth-child(2)>span{animation
 .pc-img img{max-height:130px;max-width:86%;width:auto;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5));transition:transform .6s var(--ease)}
 .pc:hover .pc-img img{transform:scale(1.08) rotate(-3deg)}
 .pc-img{overflow:hidden;background:#050505}.pc-img img[src*='/foto-']{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;filter:none}.pc:hover .pc-img img[src*='/foto-']{transform:scale(1.06)}
-.dt-track img[src*='/foto-']{filter:none;border-radius:12px}
+.dt-track figure:has(img[src*='/foto-']){padding:0}.dt-track img[src*='/foto-']{filter:none;width:100%;height:100%;max-width:none;object-fit:cover}
 .pc-tag{position:absolute;left:10px;top:10px;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700}
 .pc-b{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
 .pc h3{margin:0;font:700 17px/1.2 var(--ff)}

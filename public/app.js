@@ -88,7 +88,7 @@ function fill(k){
   const p=P[k];openK=k;brand='';
   $('#dtName').textContent=p.n;$('#dtCrumb').textContent=p.g;
   $('#dtDesc').textContent=p.d;
-  $('#dtMeta').textContent=`${p.b} ve daha birçok marka. Depoda çok sayıda var.`;
+  $('#dtMeta').textContent='Geniş ürün yelpazesi: birçok marka ve modele ait çok sayıda parça. Hepsi orijinal çıkma (2. el); sıfır veya yan sanayi ürün satmıyoruz. Tüm seçenekler ilanlarımızda.';
   trk.innerHTML=p.im.map((s,i)=>`<figure><img src="${s}" alt="${p.n}${i?' '+(i+1):''}"${i?' loading="lazy"':''}></figure>`).join('');
   dots.innerHTML=p.im.length>1?p.im.map((_,i)=>`<button type="button" aria-label="${i+1}. görsel"${i?'':' class="on"'}></button>`).join(''):'';
   trk.scrollLeft=0;
@@ -98,7 +98,7 @@ function fill(k){
 }
 trk.addEventListener('scroll',()=>{const i=Math.round(trk.scrollLeft/trk.clientWidth);$$('button',dots).forEach((b,j)=>b.classList.toggle('on',i===j))},{passive:true});
 dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)trk.scrollTo({left:$$('button',dots).indexOf(b)*trk.clientWidth,behavior:'smooth'})});
-$('#dtBrands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+$('#dtBrands')&&$('#dtBrands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   const on=b.getAttribute('aria-checked')!=='true';
   $$('#dtBrands button').forEach(x=>x.setAttribute('aria-checked',x===b&&on));
   brand=on&&b.textContent!=='Diğer'?b.textContent:'';$('#dtWa').href=waMsg()});
