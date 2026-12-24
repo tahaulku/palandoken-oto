@@ -65,10 +65,10 @@ function pick(b){
 }
 $$('.chips button').forEach(b=>b.addEventListener('click',()=>pick(b)));
 /* kategori kartları: grubu seç + parçalara kay / detayı aç */
-$$('.bento [data-cat]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+$$('.bento [data-cat]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
   d.getElementById('parcalar').scrollIntoView({behavior:RM?'auto':'smooth'});
   setTimeout(()=>pick($('.chips button[data-f="'+a.dataset.cat+'"]')),RM?0:600)}));
-$$('.bento [data-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.open,true)}));
+$$('.bento [data-open]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();show(a.dataset.open,true)}));
 /* araç seçici */
 $('#finder').addEventListener('submit',e=>{e.preventDefault();
   const b=$('#fBrand').value,p=$('#fPart').value,m=$('#fModel').value.trim();
@@ -93,7 +93,7 @@ function fill(k){
   dots.innerHTML=p.im.length>1?p.im.map((_,i)=>`<button type="button" aria-label="${i+1}. görsel"${i?'':' class="on"'}></button>`).join(''):'';
   trk.scrollLeft=0;
   $$('#dtBrands button').forEach(b=>b.setAttribute('aria-checked','false'));
-  $('#dtWa').href=waMsg();$('#dtUrl').href=p.u;
+  $('#dtWa').href=waMsg();$('#dtUrl').href=p.u;$('#dtPage').href=p.s;$('#dtPage').textContent=p.t+' alırken nelere bakılır?';
   dt.scrollTop=0;
 }
 trk.addEventListener('scroll',()=>{const i=Math.round(trk.scrollLeft/trk.clientWidth);$$('button',dots).forEach((b,j)=>b.classList.toggle('on',i===j))},{passive:true});
@@ -125,7 +125,8 @@ function hide(){
   }else if(!RM){dt.classList.remove('anim-in');dt.classList.add('anim-out');setTimeout(()=>{go();dt.classList.remove('anim-out')},330)}
   else go();
 }
-rail.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)show(b.dataset.open,true)});
+const plain=e=>!(e.metaKey||e.ctrlKey||e.shiftKey||e.button);
+rail.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b&&plain(e)){e.preventDefault();show(b.dataset.open,true)}});
 $('#dtBack').addEventListener('click',()=>{if(history.state&&history.state.k)history.back();else{hide();history.replaceState(null,'',location.pathname)}});
 addEventListener('popstate',e=>{const k=(location.hash.match(/^#parca-(\w+)/)||[])[1];if(k&&P[k])show(k,false);else hide()});
 d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dt.hidden)$('#dtBack').click()});
