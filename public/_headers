@@ -4,11 +4,22 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+# Yedek ve önizleme adresleri Google'da çıkmasın (asıl adres: palandokenotocikmayedekparca.com.tr)
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
+
 /img/*
   Cache-Control: public, max-age=2592000
 
-/css/*
-  Cache-Control: public, max-age=86400
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
 
-/js/*
-  Cache-Control: public, max-age=86400
+# Adreslerinde ?v=<sürüm> var, içerik değişince adres de değişir
+/style.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/app.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/sayfa.js
+  Cache-Control: public, max-age=31536000, immutable
