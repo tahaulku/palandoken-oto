@@ -23,3 +23,6 @@ https://:version.:subdomain.workers.dev/*
 
 /sayfa.js
   Cache-Control: public, max-age=31536000, immutable
+
+/ilanlar.js
+  Cache-Control: public, max-age=31536000, immutable
