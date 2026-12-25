@@ -1,7 +1,8 @@
 (function(){
 var $=function(i){return document.getElementById(i)},q=$('ilQ'),m=$('ilM'),p=$('ilP'),more=$('ilMore'),d=$('ilD');
 var norm=function(s){return s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()};
-var A=[].map.call($('ilG').children,function(el){return{el:el,t:norm(el.querySelector('h2').textContent+' '+el.dataset.p),n:el.querySelector('.il-b p').textContent}});
+var A=[].map.call($('ilG').children,function(el){return{el:el,t:norm(el.querySelector('h2').textContent+' '+el.dataset.p+' '+el.dataset.m),n:el.querySelector('.il-b p').textContent}});
+A.forEach(function(a){a.el.querySelector('.pill-wa').href='https://wa.me/905322058480?text='+encodeURIComponent('Merhaba Palandöken Oto, sitenizdeki şu ilan için yazıyorum: '+a.el.querySelector('h2').textContent+' (ilan no '+a.el.dataset.i+'). Parça duruyor mu, fiyatı nedir?')});
 var STEP=24,max=STEP,parca='';
 function run(){
   var w=norm(q.value).split(' ').filter(Boolean),n=0;
